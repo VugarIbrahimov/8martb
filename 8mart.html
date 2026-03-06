@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>8 Mart – Qadınlar Günü</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #e8365d;
+            --deep: #8b0033;
+            --blush: #ffd6e0;
+            --gold: #f5c842;
+            --cream: #fff7f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        body {
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(232,54,93,0.14) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(245,200,66,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 85%, rgba(255,214,224,0.55) 0%, transparent 60%),
+                #fff7f0;
+            z-index: 0;
+        }
+
+        .petals-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            top: -60px;
+            opacity: 0;
+            animation: fall linear infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes fall {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+            5%   { opacity: 0.8; }
+            90%  { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(0.6); opacity: 0; }
+        }
+
+        .corner {
+            position: fixed;
+            font-size: clamp(40px, 11vw, 90px);
+            opacity: 0.09;
+            filter: blur(0.5px);
+            pointer-events: none;
+            z-index: 2;
+            animation: cornerFloat ease-in-out infinite;
+        }
+
+        .corner.tl { top: -8px;  left: -8px;  transform-origin: top left; }
+        .corner.tr { top: -8px;  right: -8px; transform-origin: top right; }
+        .corner.bl { bottom: -8px; left: -8px; transform-origin: bottom left; }
+        .corner.br { bottom: -8px; right: -8px; transform-origin: bottom right; }
+
+        @keyframes cornerFloat {
+            0%,100% { transform: scale(1) rotate(0deg); }
+            50%      { transform: scale(1.09) rotate(6deg); }
+        }
+
+        /* ── Main layout ── */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-height: 100dvh;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Hero block: animates in, then shrinks up ── */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: heroIn 1.2s cubic-bezier(.16,1,.3,1) both,
+                       heroShrink 1s cubic-bezier(.4,0,.2,1) 3.4s both;
+            transform-origin: top center;
+        }
+
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(36px) scale(0.94); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes heroShrink {
+            from { transform: scale(1)    translateY(0); }
+            to   { transform: scale(0.72) translateY(-18px); }
+        }
+
+        /* Giant "8" */
+        .eight-wrap {
+            position: relative;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .eight {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: clamp(110px, 34svh, 220px);
+            color: transparent;
+            background: linear-gradient(160deg, #e8365d 0%, #8b0033 55%, #f5c842 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            display: inline-block;
+            animation: eightPop 1.4s cubic-bezier(.16,1,.3,1) .2s both,
+                       eightGlow 3s ease-in-out 2s infinite;
+            filter: drop-shadow(0 6px 28px rgba(232,54,93,0.28));
+            will-change: filter;
+        }
+
+        @keyframes eightPop {
+            0%   { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+            70%  { transform: scale(1.06) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes eightGlow {
+            0%,100% { filter: drop-shadow(0 6px 28px rgba(232,54,93,0.28)); }
+            50%      { filter: drop-shadow(0 8px 44px rgba(232,54,93,0.55)); }
+        }
+
+        .line {
+            width: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+            margin: 2px auto 14px;
+            animation: lineGrow 1s ease 1.5s forwards;
+        }
+
+        @keyframes lineGrow { to { width: min(340px, 78vw); } }
+
+        .mart-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(26px, 8.5vw, 60px);
+            color: var(--deep);
+            opacity: 0;
+            transform: translateY(16px);
+            animation: slideUp .9s ease 1.8s forwards;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 14px rgba(139,0,51,0.14);
+            white-space: nowrap;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: clamp(10px, 3vw, 18px);
+            color: rgba(139,0,51,0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 9px;
+            opacity: 0;
+            animation: slideUp .9s ease 2.2s forwards;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sparkles {
+            position: absolute;
+            inset: -50px;
+            pointer-events: none;
+        }
+
+        .spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: sparkAnim ease-in-out infinite;
+        }
+
+        @keyframes sparkAnim {
+            0%   { transform: scale(0) rotate(0);      opacity: 0; }
+            40%  { transform: scale(1) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        .flowers-row {
+            margin-top: 13px;
+            font-size: clamp(18px, 5.5vw, 34px);
+            opacity: 0;
+            animation: slideUp .9s ease 2.6s forwards;
+            letter-spacing: 4px;
+            filter: drop-shadow(0 2px 5px rgba(232,54,93,0.3));
+        }
+
+        /* ── Message box ── */
+        .message-box {
+            width: min(460px, 88vw);
+            opacity: 0;
+            animation: msgReveal .95s cubic-bezier(.16,1,.3,1) 4.1s forwards;
+            margin-top: -85px;
+        }
+
+        @keyframes msgReveal {
+            from { opacity: 0; transform: translateY(28px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0)    scale(1); }
+        }
+
+        .message-box-inner {
+            background: rgba(255, 220, 230, 0.12);
+            border: 1px solid rgba(232, 54, 93, 0.22);
+            border-radius: 16px;
+            padding: clamp(20px, 4vw, 30px) clamp(22px, 5vw, 38px);
+            box-shadow:
+                0 8px 40px rgba(232,54,93,0.08),
+                0 1px 0 rgba(255,255,255,0.5) inset;
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* top shimmer stripe */
+        .message-box-inner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 8%; right: 8%;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--rose) 30%,
+                var(--gold) 60%,
+                transparent 100%);
+            border-radius: 0 0 2px 2px;
+            opacity: .55;
+        }
+
+        /* faint rose watermark */
+        .message-box-inner::after {
+            content: '🌹';
+            position: absolute;
+            bottom: -10px; right: 6px;
+            font-size: 64px;
+            opacity: 0.045;
+            transform: rotate(-18deg);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .quote-mark {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 6vw, 42px);
+            font-weight: 600;
+            color: var(--rose);
+            opacity: 0.22;
+            line-height: .6;
+            margin-bottom: 6px;
+            text-align: left;
+            user-select: none;
+        }
+
+        .message-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(13px, 3.6vw, 19px);
+            color: var(--deep);
+            line-height: 1.75;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+
+        .msg-divider {
+            width: 38px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--rose), transparent);
+            margin: 14px auto 0;
+            opacity: .4;
+        }
+
+        /* ─── Safe-area ─── */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .card {
+                padding-bottom: env(safe-area-inset-bottom);
+                padding-top:    env(safe-area-inset-top);
+            }
+        }
+
+        /* ─── Landscape ─── */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .eight          { font-size: clamp(60px, 34svh, 120px); }
+            .mart-text      { font-size: clamp(16px, 5.5vw, 36px); }
+            .tagline        { font-size: clamp(8px, 2vw, 13px); margin-top: 4px; }
+            .flowers-row    { font-size: clamp(12px, 3.5vw, 22px); margin-top: 6px; }
+            .line           { margin-bottom: 6px; }
+            .corner         { font-size: clamp(24px, 7vw, 52px); }
+            .message-box    { margin-top: 6px; }
+            .message-text   { font-size: clamp(11px, 2.6vw, 15px); }
+            @keyframes heroShrink {
+                from { transform: scale(1)    translateY(0); }
+                to   { transform: scale(0.62) translateY(-12px); }
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="petals-container" id="petals"></div>
+
+<div class="corner tl" style="animation-duration:6s;">🌹</div>
+<div class="corner tr" style="animation-duration:7s; animation-delay:.8s;">🌷</div>
+<div class="corner bl" style="animation-duration:8s; animation-delay:.4s;">🌸</div>
+<div class="corner br" style="animation-duration:5.5s; animation-delay:1.2s;">🌺</div>
+
+<div class="card">
+
+    <div class="hero">
+        <div class="eight-wrap">
+            <div class="eight">8</div>
+            <div class="sparkles" id="sparkles"></div>
+        </div>
+        <div class="line"></div>
+        <div class="mart-text">Mart Qadınlar Günü</div>
+        <div class="tagline">Bu gözəl gün münasibətilə sizi təbrik edirəm</div>
+        <div class="flowers-row">🌸 🌷 🌺 🌼 🌻</div>
+    </div>
+
+    <div class="message-box">
+        <div class="message-box-inner">
+            <span class="quote-mark">"</span>
+            <p class="message-text">
+                Sən təkcə bu günün deyil,<br>
+                hər günün ən gözəlinə layiqsən.<br>
+                8 Martın mübarək!
+            </p>
+            <div class="msg-divider"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const petalColors = [
+        ['#e8365d','#c0002a'],
+        ['#ff7aa2','#e8365d'],
+        ['#ffd6e0','#ffb3c6'],
+        ['#f5c842','#e8a020'],
+        ['#ffb347','#e8365d'],
+    ];
+
+    function createPetal() {
+        const el = document.createElementNS('http://www.w3.org/2000/svg','svg');
+        const [c1,c2] = petalColors[Math.floor(Math.random()*petalColors.length)];
+        const w = 10 + Math.random()*14;
+        const h = w * (1.3 + Math.random()*.4);
+        el.setAttribute('width', w);
+        el.setAttribute('height', h);
+        el.setAttribute('viewBox','0 0 20 28');
+        const gid = 'g' + Math.random().toString(36).slice(2);
+        el.innerHTML = `
+            <defs>
+                <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%"   stop-color="${c1}" stop-opacity=".9"/>
+                    <stop offset="100%" stop-color="${c2}" stop-opacity=".6"/>
+                </linearGradient>
+            </defs>
+            <ellipse cx="10" cy="14" rx="8" ry="13" fill="url(#${gid})" />
+        `;
+        const div = document.createElement('div');
+        div.className = 'petal';
+        div.appendChild(el);
+        div.style.left = Math.random()*100 + 'vw';
+        const dur   = 4 + Math.random()*5;
+        const delay = Math.random()*6;
+        div.style.animation = `fall ${dur}s ${delay}s linear infinite`;
+        return div;
+    }
+
+    const petalContainer = document.getElementById('petals');
+    const petalCount = window.innerWidth < 420 ? 14 : 20;
+    for (let i = 0; i < petalCount; i++) petalContainer.appendChild(createPetal());
+
+    const sparkContainer = document.getElementById('sparkles');
+    const positions = [
+        {top:'10%',left:'5%'},{top:'5%',left:'50%'},{top:'10%',left:'90%'},
+        {top:'50%',left:'2%'},{top:'50%',left:'95%'},
+        {top:'85%',left:'8%'},{top:'90%',left:'50%'},{top:'85%',left:'88%'},
+    ];
+    positions.forEach((pos, i) => {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.style.top  = pos.top;
+        s.style.left = pos.left;
+        s.style.animationDuration = (1.6 + Math.random()*1.8) + 's';
+        s.style.animationDelay    = (i * 0.3) + 's';
+        s.style.background = Math.random() > .5 ? '#f5c842' : '#e8365d';
+        s.style.width = s.style.height = (4 + Math.random()*4) + 'px';
+        sparkContainer.appendChild(s);
+    });
+</script>
+</body>
+</html>
